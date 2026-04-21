@@ -1,0 +1,17 @@
+{
+  "open": [
+    {
+      "features_file": "sig_open_0.json"
+    }
+  ],
+  "close": [
+    {
+      "features_file": "sig_close_0.json"
+    }
+  ],
+  "__test__": [
+    {
+      "features_file": "sig___test___0.json"
+    }
+  ]
+}

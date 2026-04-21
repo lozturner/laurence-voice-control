@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-04-11T20:18:45.416594",
+  "raw_text": "open paint",
+  "confidence": 0.85,
+  "confirmed_text": "open paint",
+  "confirmed_command": "open",
+  "was_correct": true,
+  "audio_file": "sample_20260411_201845_416594.wav",
+  "settings_snapshot": {
+    "sample_rate": 16000,
+    "chunk_size": 512,
+    "energy_threshold": 0,
+    "engine": "google"
+  }
+}

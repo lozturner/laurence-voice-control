@@ -1,0 +1,32 @@
+{
+  "id": "20260411_194536",
+  "started": "2026-04-11T19:45:36.388337",
+  "commands": [
+    {
+      "timestamp": "2026-04-11T20:18:49.358528",
+      "command": "open paint",
+      "plan": {
+        "understanding": "Voice command: open paint",
+        "chain_of_thought": "Matched to 'open' via crab tray",
+        "actions": [
+          {
+            "type": "app_launch",
+            "description": "Voice command: open paint",
+            "payload": {
+              "name": "paint"
+            }
+          }
+        ],
+        "summary": "Voice command: open paint"
+      },
+      "executed": true,
+      "result": {
+        "status": "success",
+        "message": "Launched: paint",
+        "action_description": "Voice command: open paint"
+      },
+      "feedback": null
+    }
+  ],
+  "file": "C:\\Users\\123\\Desktop\\laurence and loz needs\\Laurence voice control\\breadcrumbs\\session_20260411_194536.json"
+}

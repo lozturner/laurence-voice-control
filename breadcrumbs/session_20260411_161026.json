@@ -1,0 +1,23 @@
+{
+  "id": "20260411_161026",
+  "started": "2026-04-11T16:10:26.723147",
+  "commands": [
+    {
+      "timestamp": "2026-04-11T16:10:26.723147",
+      "command": "open notepad",
+      "plan": {
+        "actions": [
+          {
+            "type": "app_launch"
+          }
+        ]
+      },
+      "executed": true,
+      "result": {
+        "status": "success"
+      },
+      "feedback": null
+    }
+  ],
+  "file": "C:\\Users\\123\\Desktop\\laurence and loz needs\\Laurence voice control\\breadcrumbs\\session_20260411_161026.json"
+}

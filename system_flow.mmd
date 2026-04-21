@@ -1,0 +1,88 @@
+%%{ init: { 'theme': 'dark' } }%%
+flowchart TD
+    subgraph CRAB["🦀 CRAB — System Tray Icon"]
+        A[IDLE — crab in notification area] -->|Left-click| B[LISTENING]
+        A -->|Right-click| RM[Menu: Record Signatures / Commands / Quit]
+    end
+
+    B -->|Microphone captures audio| C[Speech Recognition<br/>Google STT - first pass]
+    C --> D{Confidence<br/>check}
+
+    D -->|High confidence ≥ 50%| E[Fuzzy Command Matcher<br/>difflib SequenceMatcher]
+    D -->|Low confidence < 50%| F{Voice Signatures<br/>available?}
+
+    F -->|Yes| G[Signature Matching<br/>DTW on spectral features]
+    F -->|No| E
+
+    G --> H{Signature<br/>score > text<br/>score?}
+    H -->|Yes| I[Use signature match]
+    H -->|No| E
+
+    I --> E
+
+    E --> J{Command<br/>matched?}
+
+    J -->|Yes| K[CONFIRMATION POPUP<br/>Shows: heard text, matched command,<br/>confidence, action preview]
+    J -->|No| K
+
+    K --> L{Human in the loop}
+
+    L -->|✓ Execute| M[Execute Action<br/>via executor.py handlers]
+    L -->|✗ Cancel| N[Cancel & return to IDLE]
+    L -->|↻ Retry| B
+
+    M --> O[Log to Breadcrumbs<br/>session JSON]
+    N --> O
+
+    subgraph TRAINING["📊 Training Data Pipeline"]
+        P[Save audio WAV] --> Q[Save metadata JSON<br/>raw text, confidence]
+        Q --> R[Update with confirmation<br/>confirmed text, command, was_correct]
+    end
+
+    C --> P
+    L --> R
+
+    subgraph SIGNATURES["🔊 Voice Signature System"]
+        S[Right-click → Record Signature] --> T[Select command phrase]
+        T --> U[Speak command clearly]
+        U --> V[Extract features<br/>Energy envelope, ZCR,<br/>Spectral centroid]
+        V --> W[Store in Signature Bank<br/>3-5 samples per command]
+        W --> G
+    end
+
+    subgraph FEATURES["🎛 Feature Extraction"]
+        X[Raw WAV audio] --> Y[Frame segmentation<br/>1024 samples, 512 hop]
+        Y --> Z1[RMS Energy<br/>per frame]
+        Y --> Z2[Zero Crossing Rate<br/>per frame]
+        Y --> Z3[Spectral Centroid<br/>proxy]
+        Z1 --> AA[Feature Vector]
+        Z2 --> AA
+        Z3 --> AA
+        AA --> AB[DTW Distance<br/>Dynamic Time Warping]
+        AB --> AC[Similarity Score 0-1<br/>weighted combination]
+    end
+
+    subgraph COMMANDS["📋 Command Registry"]
+        CA["open <app>"] --- CB[close]
+        CB --- CC[change window]
+        CC --- CD[task manager]
+        CD --- CE[press start]
+        CE --- CF[select all]
+        CF --- CG[copy / paste]
+        CG --- CH[clipboard history]
+        CH --- CI[show time]
+        CI --- CJ[settings]
+        CJ --- CK[calendar / gmail]
+        CK --- CL[+ more...]
+    end
+
+    O --> A
+
+    style CRAB fill:#1a1a2e,stroke:#e94560,stroke-width:2px,color:#fff
+    style TRAINING fill:#0f3460,stroke:#ffd700,stroke-width:1px,color:#fff
+    style SIGNATURES fill:#0f3460,stroke:#00ff88,stroke-width:1px,color:#fff
+    style FEATURES fill:#16213e,stroke:#a0a0a0,stroke-width:1px,color:#fff
+    style COMMANDS fill:#16213e,stroke:#0f3460,stroke-width:1px,color:#fff
+    style K fill:#ffd700,stroke:#1a1a2e,color:#1a1a2e
+    style M fill:#00ff88,stroke:#1a1a2e,color:#1a1a2e
+    style N fill:#e94560,stroke:#1a1a2e,color:#fff
